@@ -1,5 +1,7 @@
 # Frametop
 
+> **firtoz's personal fork:** See [Customizations and upstream PRs](docs/firtoz-customizations.md) for what this fork adds, screenshots, and how its branches are maintained. The installation and update commands below are upstream's, not a way to install or preserve this fork's custom changes.
+
 **Frametop** is a multi-screen KDE Plasma desktop and universal 3D input layer that runs directly on the **Valve Steam Frame**—no PC required. Arrange real monitors around you, float individual windows in VR, stream displays from Windows, Linux, or macOS, and drive everything with a Bluetooth mouse, controllers, bare hands, eyes, or voice.
 
 > Tested on **SteamOS 0.5.11 (Stable)** (build `20261201.6121205`, SteamVR `2.19.5`) and **0.5.12 (Beta)** (build `20261214.6151335`, SteamVR `2.19.7`). Frametop is an independent project, not made by or affiliated with Valve.
