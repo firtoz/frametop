@@ -3,6 +3,12 @@
 Experimental [Steam PIN protection](steam-pin-lock.md) can hide the desktop and
 floating windows without ending apps while Steam is locked or its state is unknown.
 
+## Native dashboard launch exceptions (personal fork)
+
+With `DASHBOARD_APPS=frametop`, apps picked from SteamVR's **+ / Launch a program** menu normally open as Frametop windows. `DASHBOARD_NATIVE_APPS='konsole'` keeps Konsole on SteamVR's native launch path instead; a space-separated list such as `'konsole kate'` supports several apps. Entries match exact executable basenames (including absolute executable paths and simple `env NAME=value` wrappers), not text in arguments. The default list is empty. Changes apply to the next dashboard launch; existing windows are not moved. Apps started within Frametop itself are unaffected.
+
+This selects the window/session, not a Linux distribution. Frametop's nested KWin/Plasma session and its Konsole normally run on the SteamOS host. Fedora is the separate Distrobox environment used by Frametop components and build tools; a terminal enters it only when explicitly launched there or configured to do so. Native SteamVR windows do not depend on Frametop's desktop compositor.
+
 Any desktop app can float in VR in a panel of its own, like SteamVR's floating windows, while it stays part of the Frametop desktop. Drag and drop, the clipboard, and focus keep working between floating windows and the screens.
 
 - **Float a window** with "Float in VR" in its window menu (Alt+F3), the float button left of Close in its title bar, or the float key (Meta+Shift+F by default). Its panel comes in the room, in front of where the window was, never as a dashboard tile (pick Tiled under Placement in its bar's menu for that). Start an app floating with "Launch as Standalone" in its right-click menu in the Application Launcher or the taskbar, with `ft-float launch` or `ft-float run`, or from a profile ([profiles.md](profiles.md)).
