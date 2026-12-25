@@ -52,7 +52,7 @@ class ResizeCorner(unittest.TestCase):
         self.addCleanup(backend.stop)
 
     def test_defaults_and_example_agree(self):
-        defaults = {"resizeCornerStyle": "glow", "resizeCornerColor": "#f6f9ff",
+        defaults = {"resizeCornerStyle": "native", "resizeCornerColor": "#f6f9ff",
                     "resizeCornerLength": 4.7, "resizeCornerWidth": 5.1, "resizeCornerOpacity": 0.27,
                     "resizeCornerGap": 3.1, "resizeCornerPadding": 2.4, "resizeCornerExclusion": 0.5,
                     "resizeCornerRoundness": 100, "resizeCornerReach": 20, "resizeCornerPreview": False,
@@ -101,7 +101,7 @@ class ResizeCorner(unittest.TestCase):
             getattr(self.b, "setResizeCorner" + prop)(value)
             self.assertEqual(getattr(self.b, "resizeCorner" + prop), want)
         Path(fds.CONF_PATH).write_text("RESIZE_CORNER_STYLE=junk\nRESIZE_CORNER_WIDTH=nan\nRESIZE_CORNER_TARGET=50\n")
-        self.assertEqual(self.b.resizeCornerStyle, "glow")
+        self.assertEqual(self.b.resizeCornerStyle, "native")
         self.assertEqual(self.b.resizeCornerWidth, 5.1)
         self.assertEqual(self.b.resizeCornerPadding, 2.4)
 

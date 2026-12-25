@@ -6254,9 +6254,9 @@ bool ft_vr_init(void) {
         if (!value.empty() && !barhit::Color(value.c_str(), entry.second))
             std::fprintf(stderr, "frametop.conf: %s must be #RRGGBB; using the default\n", entry.first);
     }
-    // glow by default: the sharp/native target can reach the bar row's buttons on a narrow or far panel
-    auto resizeStyle = handcut::Setting("RESIZE_CORNER_STYLE", "glow");
-    if (resizeStyle != "glow" && resizeStyle != "sharp" && resizeStyle != "native") resizeStyle = "glow";
+    // The personal fork prefers SteamOS-like feedback by default; glow remains selectable.
+    auto resizeStyle = handcut::Setting("RESIZE_CORNER_STYLE", "native");
+    if (resizeStyle != "glow" && resizeStyle != "sharp" && resizeStyle != "native") resizeStyle = "native";
     g_resizeCorner.sharp = resizeStyle != "glow";
     g_resizeCorner.native = resizeStyle == "native";
     num("RESIZE_CORNER_OPACITY", g_resizeCorner.opacity, 0, 1);

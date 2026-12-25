@@ -808,8 +808,8 @@ class Backend(QObject):
 
     @Property(str, notify=changed)
     def resizeCornerStyle(self):
-        value = ft_layout.read_conf().get("RESIZE_CORNER_STYLE", "glow")
-        return value if value in ("sharp", "glow", "native") else "glow"
+        value = ft_layout.read_conf().get("RESIZE_CORNER_STYLE", "native")
+        return value if value in ("sharp", "glow", "native") else "native"
 
     @Slot(str)
     def setResizeCornerStyle(self, style):
