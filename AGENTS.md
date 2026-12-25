@@ -8,6 +8,14 @@
 - Never push personal `main` to upstream. Ask before rebasing published branches or force-pushing; use `--force-with-lease` only after approval. Do not discard unfamiliar changes while synchronizing.
 - Screenshots can expose desktop contents or the room. Publish only captures the wearer has reviewed and approved; raw captures stay in ignored local artifacts.
 
+### Personal headset scope (fork-only)
+
+- The personal install is **core Frametop plus Full Keyboard** only. Do not install, enable, build for the live install, or re-add these optional parts unless the user explicitly asks: voice dictation (`voice/`), hand tracking (`hands/`), NPU hand tracking (`npu/`), Hand Recorder (`hands/rec/`), gaze mode and eye tracking (`gaze/`, `gaze/tracker/`, `gaze/rec/`), Frametop Together (`together/`), camera recording (`camrec/`), FrameSpace demo apps, and Bluetooth fixes (`setup/bluetooth/`). Keep the keyboard.
+- If `install.sh` is run, pass the skip flags and never `--yes` on its own:
+  `./install.sh --no-voice --no-hands --no-npu --no-gaze --no-eye-tracker --no-eye-recorder --no-hand-recorder --no-together --no-bluetooth --no-camera --no-framespace-demo`
+- Do not run a full `ft dev build` or image build for this fork without explicit approval: `pack/Containerfile` builds all the optional extras above. For source changes, build only the affected core components. Keep `HANDS_MODE=off`, `POINTER_GAZE=0`, and `HANDS_PCVR=0`; do not install or start services for the excluded parts.
+- This is a personal preference, not an upstream rule; clean contribution branches remain upstream's full recipe.
+
 Rules for people and coding agents changing this repo. The README covers what Frametop is and how to install it; `docs/reference.md` covers each component, and `docs/design.md` records how SteamVR on the Frame behaves and why things are built the way they are. Read its notes on SteamVR before changing how the screens, the pointer, or the input relay talk to SteamVR.
 
 ## Charts and models

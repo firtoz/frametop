@@ -1,6 +1,6 @@
 # Frametop
 
-> **firtoz's personal fork:** See [Customizations and upstream PRs](docs/firtoz-customizations.md) for what this fork adds, screenshots, and how its branches are maintained. The installation and update commands below are upstream's, not a way to install or preserve this fork's custom changes.
+> **firtoz's personal fork:** See [Customizations and upstream PRs](docs/firtoz-customizations.md) for what this fork adds, screenshots, and how its branches are maintained. The personal headset keeps the core desktop and Full Keyboard only; voice, hands, NPU, gaze/eye tracking, Together, camera recording, demo apps and Bluetooth fixes are intentionally excluded. The installation and update commands below are upstream's, not a way to install or preserve this fork's custom changes.
 
 **Frametop** is a multi-screen KDE Plasma desktop and universal 3D input layer that runs directly on the **Valve Steam Frame**—no PC required. Arrange real monitors around you, float individual windows in VR, stream displays from Windows, Linux, or macOS, and drive everything with a Bluetooth mouse, controllers, bare hands, eyes, or voice.
 

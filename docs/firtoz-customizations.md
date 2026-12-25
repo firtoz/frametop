@@ -21,6 +21,20 @@ Personal `main` was rebased onto upstream `0052ea54` (2026-12-25). Upstream had 
 - The Steam PIN cold-boot correction; its clean branch is rebased separately on the same upstream base and contains only that correction.
 - The fork README notice, fork-only agent workflow and this change log.
 
+## Personal headset scope
+
+This fork's headset runs the core Frametop desktop and Full Keyboard only. These optional upstream parts are intentionally **not installed, enabled or rebuilt** for the personal setup: voice dictation, hand tracking, NPU hand tracking, Hand Recorder, gaze mode / own eye tracker / Eye Recorder, Frametop Together, camera recording, FrameSpace demo apps, and Bluetooth fixes. Keep the keyboard; leave Bluetooth fixes out unless the wearer explicitly asks for the BLE reconnect workaround.
+
+A source install that preserves this scope uses:
+
+```sh
+./install.sh --no-voice --no-hands --no-npu --no-gaze --no-eye-tracker \
+  --no-eye-recorder --no-hand-recorder --no-together --no-bluetooth \
+  --no-camera --no-framespace-demo
+```
+
+Do not use `--yes` by itself for this fork (it selects several of those extras). The live config keeps `HANDS_MODE=off`, `POINTER_GAZE=0` and `HANDS_PCVR=0`, with no services for the excluded parts. `pack/Containerfile` builds every component including the optional ones, so avoid full image builds for personal source updates and build only the changed core components unless a full build is explicitly approved. This scope is personal to this fork; clean upstream contribution branches keep upstream's full install and build recipe.
+
 The older validation notes below are kept as history for contributions that are now upstream or superseded by the cold-boot finding.
 
 ## Controller-selected native windows get keyboard focus
